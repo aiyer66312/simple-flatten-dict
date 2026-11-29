@@ -1,6 +1,6 @@
 {
   "name": "simple-flatten-dict",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Flatten and unflatten nested objects using configurable key separators.",
   "type": "module",
   "main": "src/index.js",
