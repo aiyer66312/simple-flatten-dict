@@ -28,3 +28,10 @@ Config files, form libraries, and query-string parsers all want a flat map of do
 The separator is used verbatim. If a key already contains the separator, flattening produces an ambiguous key and `unflatten` will not reconstruct the original object. For example, `flatten({ 'a.b': 1 })` yields `{ 'a.b': 1 }`, which unflattens to `{ a: { b: 1 } }`. No escaping is performed, because escaping would change the keys you see. If your keys may contain the separator, pick a separator that does not appear in them.
 
 Empty objects are kept as leaves, so `{ a: {} }` round-trips to `{ a: {} }` rather than collapsing to `{}`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
